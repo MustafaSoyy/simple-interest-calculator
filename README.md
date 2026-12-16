@@ -32,7 +32,7 @@ The calculation is **(1000 × 5 × 2) / 100 = 100**. For 5%, enter `5`, not `0.0
 bash tests/test.sh
 ~~~
 
-The [test script](tests/test.sh) feeds six sets of inputs to the [calculator](simple-interest.sh) and checks the last line of each result. It exits on the first mismatch. No test framework is required.
+The [test script](tests/test.sh) feeds valid and invalid inputs to the [calculator](simple-interest.sh) and checks the results and error exit codes. It exits on the first mismatch. No test framework is required.
 
 ## Limits
 
