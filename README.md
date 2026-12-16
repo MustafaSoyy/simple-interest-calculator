@@ -36,4 +36,4 @@ The [test script](tests/test.sh) feeds six sets of inputs to the [calculator](si
 
 ## Limits
 
-This programming exercise uses Bash integer arithmetic. Enter whole numbers without leading zeros. A result of 9.95 is truncated to 9. The script does not validate inputs or handle compound interest.
+This programming exercise uses Bash integer arithmetic. Each input accepts 1–6 decimal digits, including leading zeros. Invalid or missing input exits with status 2. Fractional results are truncated (9.95 becomes 9). Compound interest is outside the scope of this exercise.
