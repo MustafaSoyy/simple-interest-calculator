@@ -18,3 +18,11 @@ check 1000 0 5 0
 check 1000 5 0 0
 check 0 5 2 0
 check 199 5 1 9  # Bash integer division truncates 9.95.
+
+check 008 50 1 4
+check 999999 999999 999999 9999970000029999
+for invalid in '' -1 1.5 1000000 '1+1'; do
+    status=0
+    printf '%s\n' "$invalid" 5 2 | bash simple-interest.sh >/dev/null 2>&1 || status=$?
+    [[ $status == 2 ]] || { echo "Unexpected status for '$invalid'"; exit 1; }
+done
