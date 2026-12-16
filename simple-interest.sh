@@ -1,12 +1,16 @@
 #!/bin/bash
 # Simple interest calculator using user inputs: principal, rate, and time
 
-echo "Enter the principal:"
-read principal
-echo "Enter rate of interest per year:"
-read rate
-echo "Enter time period in years:"
-read time
+# Bound each factor so the product fits in signed 64-bit arithmetic.
+values=()
+for prompt in "the principal" "rate of interest per year" "time period in years"; do
+    echo "Enter $prompt:"
+    if ! IFS= read -r value || [[ ! $value =~ ^[0-9]{1,6}$ ]]; then
+        echo "Expected a non-negative whole number (1–6 digits)." >&2
+        exit 2
+    fi
+    values+=("$((10#$value))")
+done
 
-interest=$(( (principal * rate * time) / 100 ))
+interest=$((values[0] * values[1] * values[2] / 100))
 echo "Simple Interest: $interest"
