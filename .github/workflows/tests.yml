@@ -1,0 +1,18 @@
+name: Bash regression tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shell syntax
+        run: bash -n simple-interest.sh tests/test.sh
+      - name: Run regression tests
+        run: bash tests/test.sh
