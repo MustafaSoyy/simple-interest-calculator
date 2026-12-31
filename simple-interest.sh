@@ -5,7 +5,8 @@
 values=()
 for prompt in "the principal" "rate of interest per year" "time period in years"; do
     echo "Enter $prompt:"
-    if ! IFS= read -r value || [[ ! $value =~ ^[0-9]{1,6}$ ]]; then
+    IFS= read -r value || [[ -n $value ]] || value=""
+    if [[ ! $value =~ ^[0-9]{1,6}$ ]]; then
         echo "Expected a non-negative whole number (1–6 digits)." >&2
         exit 2
     fi

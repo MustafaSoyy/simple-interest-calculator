@@ -13,6 +13,8 @@ check() {
 }
 
 check 1000 5 2 100
+output=$(printf '1000\n5\n2' | bash simple-interest.sh)
+[[ ${output##*$'\n'} == 'Simple Interest: 100' ]]
 check 2500 12 3 900
 check 1000 0 5 0
 check 1000 5 0 0
